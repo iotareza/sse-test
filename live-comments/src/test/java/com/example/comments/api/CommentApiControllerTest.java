@@ -1,5 +1,7 @@
 package com.example.comments.api;
 
+import com.example.comments.api.dto.CommentResponse;
+import com.example.comments.api.dto.CreateCommentRequest;
 import com.example.comments.application.CommentService;
 import com.example.comments.domain.ResourceType;
 import com.example.comments.infrastructure.stream.SseBroadcaster;

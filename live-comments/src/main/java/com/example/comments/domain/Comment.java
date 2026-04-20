@@ -6,12 +6,19 @@ import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import java.time.Instant;
 import java.util.UUID;
 
 @Entity
 @Table(name = "comments")
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor
 public class Comment {
 
     @Id
@@ -32,47 +39,4 @@ public class Comment {
 
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
-
-    protected Comment() {
-    }
-
-    public Comment(
-            UUID id,
-            ResourceType resourceType,
-            String resourceId,
-            String userId,
-            String message,
-            Instant createdAt
-    ) {
-        this.id = id;
-        this.resourceType = resourceType;
-        this.resourceId = resourceId;
-        this.userId = userId;
-        this.message = message;
-        this.createdAt = createdAt;
-    }
-
-    public UUID getId() {
-        return id;
-    }
-
-    public ResourceType getResourceType() {
-        return resourceType;
-    }
-
-    public String getResourceId() {
-        return resourceId;
-    }
-
-    public String getUserId() {
-        return userId;
-    }
-
-    public String getMessage() {
-        return message;
-    }
-
-    public Instant getCreatedAt() {
-        return createdAt;
-    }
 }

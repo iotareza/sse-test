@@ -1,12 +1,12 @@
 package com.example.comments.infrastructure.stream;
 
-import com.example.comments.api.CommentResponse;
+import com.example.comments.api.dto.CommentResponse;
 import com.example.comments.domain.Comment;
 import com.example.comments.domain.ResourceType;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
@@ -18,16 +18,16 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.TimeUnit;
 
 @Component
+@RequiredArgsConstructor
+@Slf4j
 public class SseBroadcaster {
 
-    private static final Logger log = LoggerFactory.getLogger(SseBroadcaster.class);
+    private static final String READY_PAYLOAD = """
+            {"ok":true}
+            """.strip();
 
     private final ObjectMapper objectMapper;
     private final Map<String, CopyOnWriteArrayList<SseEmitter>> emittersByResourceKey = new ConcurrentHashMap<>();
-
-    public SseBroadcaster(ObjectMapper objectMapper) {
-        this.objectMapper = objectMapper;
-    }
 
     public SseEmitter subscribe(ResourceType resourceType, String resourceId) {
         SseEmitter emitter = new SseEmitter(TimeUnit.MINUTES.toMillis(30));
@@ -50,7 +50,7 @@ public class SseBroadcaster {
             emitter.send(
                     SseEmitter.event()
                             .name("ready")
-                            .data("{\"ok\":true}", MediaType.APPLICATION_JSON)
+                            .data(READY_PAYLOAD, MediaType.APPLICATION_JSON)
             );
         } catch (IOException e) {
             log.debug("SSE ready ping failed, closing emitter", e);

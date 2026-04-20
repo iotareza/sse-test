@@ -1,4 +1,4 @@
-package com.example.comments.api;
+package com.example.comments.api.dto;
 
 import org.springframework.data.domain.Page;
 

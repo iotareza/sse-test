@@ -1,4 +1,4 @@
-package com.example.comments.api;
+package com.example.comments.api.dto;
 
 import com.example.comments.domain.Comment;
 import com.example.comments.domain.ResourceType;

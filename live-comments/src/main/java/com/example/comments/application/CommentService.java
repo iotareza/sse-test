@@ -1,10 +1,11 @@
 package com.example.comments.application;
 
-import com.example.comments.api.CommentResponse;
-import com.example.comments.api.CreateCommentRequest;
+import com.example.comments.api.dto.CommentResponse;
+import com.example.comments.api.dto.CreateCommentRequest;
 import com.example.comments.domain.Comment;
 import com.example.comments.domain.ResourceType;
 import com.example.comments.infrastructure.stream.SseBroadcaster;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -14,15 +15,11 @@ import java.time.Instant;
 import java.util.UUID;
 
 @Service
+@RequiredArgsConstructor
 public class CommentService {
 
     private final CommentStoragePort storage;
     private final SseBroadcaster broadcaster;
-
-    public CommentService(CommentStoragePort storage, SseBroadcaster broadcaster) {
-        this.storage = storage;
-        this.broadcaster = broadcaster;
-    }
 
     @Transactional
     public CommentResponse create(CreateCommentRequest request) {

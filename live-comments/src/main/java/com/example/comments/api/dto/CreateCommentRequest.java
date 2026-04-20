@@ -1,4 +1,4 @@
-package com.example.comments.api;
+package com.example.comments.api.dto;
 
 import com.example.comments.domain.ResourceType;
 import jakarta.validation.constraints.NotBlank;
